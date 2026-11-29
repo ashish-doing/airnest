@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-<a href="https://airnest-7emj.onrender.com"><b>Live App</b></a> · <a href="https://airnest-7emj.onrender.com/api/health">Health Check</a> · <a href="./ARCHITECTURE.md">Architecture</a> · <a href="#quick-start">Quick Start</a> · <a href="#evaluation-map">Evaluation Map</a> · <a href="./LICENSE">License</a>
+<a href="https://airnest-7emj.onrender.com"><b>Live App</b></a> · <a href="https://youtu.be/M8uykZWGrr4"><b>Demo Video</b></a> · <a href="https://airnest-7emj.onrender.com/api/health">Health Check</a> · <a href="./ARCHITECTURE.md">Architecture</a> · <a href="#quick-start">Quick Start</a> · <a href="#evaluation-map">Evaluation Map</a> · <a href="./LICENSE">License</a>
 </p>
 
 ---
@@ -53,6 +53,10 @@ Every number on screen comes from real data fetched by the server. The AI only r
 ## Live Demo
 
 [![airnest Live App](https://img.shields.io/badge/%E2%96%B6%20Try%20Live%20App-Render-46E3B7?style=for-the-badge)](https://airnest-7emj.onrender.com)
+
+[![airnest Demo](https://img.youtube.com/vi/M8uykZWGrr4/maxresdefault.jpg)](https://youtu.be/M8uykZWGrr4)
+
+▶️ [Watch the demo on YouTube](https://youtu.be/M8uykZWGrr4)
 
 > **Note:** the live app runs on Render's free tier, which sleeps after a quiet spell. If it has been idle, the first request can take 30–60 seconds to wake up. This is expected, not a bug. Later requests are fast.
 
