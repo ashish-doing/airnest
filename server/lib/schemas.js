@@ -1,9 +1,9 @@
 'use strict';
 const { z } = require('zod');
 
-const LANGS = ['en', 'hi', 'bn', 'ta', 'te', 'mr', 'gu'];
+const LANGS = ['en', 'hi'];
 const LANGUAGE_NAMES = {
-  en: 'English', hi: 'Hindi (Devanagari script)', bn: 'Bengali', ta: 'Tamil', te: 'Telugu', mr: 'Marathi', gu: 'Gujarati',
+  en: 'English', hi: 'Hindi (Devanagari script)',
 };
 
 /** Free text that must stay plain: no links, no control characters, bounded length. */

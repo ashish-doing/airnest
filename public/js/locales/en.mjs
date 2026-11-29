@@ -8,7 +8,7 @@ export default {
   'theme.toLight': 'Switch to light mode',
   'theme.toDark': 'Switch to dark mode',
   'lang.label': 'Language',
-  'lang.note': 'Labels are in English and हिन्दी. AI answers work in all seven languages.',
+  'lang.note': 'Labels are in English and हिन्दी.',
 
   'search.label': 'Search for a city or area',
   'search.placeholder': 'Search your city or area',

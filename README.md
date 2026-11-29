@@ -68,7 +68,7 @@ Every number on screen comes from real data fetched by the server. The AI only r
 | 💬 **Grounded assistant** | Answers use live numbers and your profile; off-topic and prompt-injection attempts are declined | `POST /api/chat` |
 | 🚗 **Commute footprint** | Adjustable CO₂-per-day chart by transport mode, with the monthly saving of switching to metro | `GET /api/impact` |
 | 🏘️ **Community nests** | Join or start a nest; structured reports, peer confirmation ("community verified"), clean-air actions with RSVPs | `/api/community/*` |
-| 🌐 **Seven languages** | Labels in English and Hindi; AI answers in English, Hindi, Bengali, Tamil, Telugu, Marathi and Gujarati | all AI routes |
+| 🌐 **Two languages** | Labels and AI answers in English and Hindi | all AI routes |
 | 🌗 **Light and dark themes** | Google-inspired four-colour palette, mobile bottom navigation, reduced-motion support | — |
 
 ---
@@ -283,7 +283,7 @@ airnest/
 - The **cigarette equivalent** (22 µg/m³ of PM2.5 per day) is a rough rule of thumb, and the **commute CO₂ factors** are rounded, commonly cited figures. Both are labelled as estimates.
 - Guidance is **general and not medical advice**.
 - Community members are **anonymous** (a signed cookie, no sign-up), so identity is per browser. Without `DATABASE_URL` the community runs in memory and resets on restart; the app says so.
-- UI labels are translated into **English and Hindi**. AI answers support five more languages, with English labels around them.
+- UI labels and AI answers are available in **English and Hindi**.
 - On Render's free tier the first request after an idle period is slow.
 
 ---

@@ -246,7 +246,7 @@ erDiagram
 - **Routing.** Hash routes (`#/today`, `#/plan`, `#/community/<id>`, `#/ask`) render into a fresh container, so a slow earlier view can never overwrite a newer one.
 - **State.** One small module holds language, theme, location and household profile. Only those four persist, and only in `localStorage`.
 - **Charts** (`public/js/charts.js`). Gauge, value-coloured line chart with past/forecast split and hover tooltips, vertical bars, horizontal bars. Every chart has a text alternative, and the trend chart also offers a data table.
-- **Internationalisation.** Labels exist in English and Hindi, with a parity test that checks the two files have the same keys and placeholders. The AI path supports seven languages (English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati).
+- **Internationalisation.** Labels exist in English and Hindi, with a parity test that checks the two files have the same keys and placeholders. The AI path writes in the selected language (English or Hindi).
 - **Accessibility.** Landmarks, skip link, keyboard-operable combobox, `aria-live` regions, visible focus, AA-contrast tones in both themes, `prefers-reduced-motion` respected.
 
 ---
