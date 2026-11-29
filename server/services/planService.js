@@ -40,7 +40,7 @@ function rulesPlan(air, actions, lang) {
 function parseModelPlan(text) {
   let json;
   try {
-    json = JSON.parse(text);
+    const body = text.replace(/\x60{3}(?:json)?/gi, ""); json = JSON.parse(body.slice(body.indexOf("{"), body.lastIndexOf("}") + 1));
   } catch {
     return null;
   }
@@ -66,9 +66,9 @@ function createPlanService({ llm, ttlMs = 15 * 60 * 1000 }) {
       if (!llm.enabled) return fallback;
       try {
         const slim = actions.map((a) => ({ section: a.section, impact: a.impact, ...renderAction(a, 'en') }));
-        const { text, model } = await llm.complete({ messages: planMessages({ context: buildContext(air, profile), actions: slim, lang }), json: true, maxTokens: 1400 });
+        const { text, model } = await llm.complete({ messages: planMessages({ context: buildContext(air, profile), actions: slim, lang }), json: true, maxTokens: 4000 });
         const plan = parseModelPlan(text);
-        if (!plan) return fallback;
+        if (!plan) { console.error("[plan] AI reply was not valid for the schema, using rules plan"); return fallback; }
         return { source: 'ai', model, plan };
       } catch {
         return fallback;
@@ -79,7 +79,7 @@ function createPlanService({ llm, ttlMs = 15 * 60 * 1000 }) {
   async function answer({ air, profile, lang, question, history }) {
     if (!llm.enabled) throw new HttpError(503, 'ai_unavailable', 'The AI assistant is not configured on this server.');
     try {
-      const { text } = await llm.complete({ messages: chatMessages({ context: buildContext(air, profile), history, question, lang }), maxTokens: 400, temperature: 0.4 });
+      const { text } = await llm.complete({ messages: chatMessages({ context: buildContext(air, profile), history, question, lang }), maxTokens: 1500, temperature: 0.4 });
       return clean(text).slice(0, 1200);
     } catch {
       throw new HttpError(503, 'ai_unavailable', 'The AI assistant is busy. Please try again shortly.');

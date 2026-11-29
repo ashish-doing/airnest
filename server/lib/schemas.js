@@ -58,17 +58,17 @@ const geocodeQuery = z.object({
 
 // ---- LLM output ----
 const planItem = z.object({
-  title: z.string().min(3).max(220),
-  why: z.string().min(3).max(380),
+  title: z.string().min(3).max(320),
+  why: z.string().min(3).max(650),
   impact: z.enum(['high', 'medium', 'low']).catch('medium'),
 });
 const planOutput = z.object({
-  headline: z.string().min(3).max(140),
-  summary: z.string().min(3).max(420),
+  headline: z.string().min(3).max(220),
+  summary: z.string().min(3).max(650),
   routine: z.array(planItem).min(1).max(6),
   indoor: z.array(planItem).min(1).max(6),
   alternatives: z.array(planItem).min(1).max(6),
-  communityTip: z.string().max(260).optional(),
+  communityTip: z.string().max(420).optional(),
 });
 
 // ---- Community ----

@@ -15,7 +15,7 @@ const saved = read();
 
 /** Single source of UI state. Only lang, theme, location and profile persist, and only in this browser. */
 export const state = {
-  lang: saved.lang || 'en',
+  lang: ['en', 'hi'].includes(saved.lang) ? saved.lang : 'en',
   theme: saved.theme || null,
   location: saved.location || DEFAULT_LOCATION,
   profile: { ...DEFAULT_PROFILE, ...(saved.profile || {}) },
