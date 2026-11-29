@@ -15,7 +15,7 @@
 </div>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Groq-Llama%203.3%2070B-F55036?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Groq-GPT--OSS%20120B-F55036?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Node.js-20-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
   <img src="https://img.shields.io/badge/Express-4-000000?style=for-the-badge&logo=express&logoColor=white" />
   <img src="https://img.shields.io/badge/Postgres-Neon-4285F4?style=for-the-badge&logo=postgresql&logoColor=white" />
@@ -133,7 +133,7 @@ Where each judging area lives in the repository.
 | Layer | Technology | Purpose |
 |---|---|---|
 | Backend | Node.js 20, Express 4 | API plus static file serving |
-| AI | Groq chat completions (Llama 3.3 70B by default, smaller automatic fallback) | Personal plans and the assistant, JSON mode |
+| AI | Groq chat completions (GPT-OSS 120B by default, GPT-OSS 20B automatic fallback) | Personal plans and the assistant, JSON mode |
 | Air data | Open-Meteo Air Quality API (Copernicus CAMS), Open-Meteo Geocoding | Hourly pollutants with a six-day window, city search |
 | Validation | zod | Every request and every model response |
 | Security | helmet, express-rate-limit | CSP, headers, rate limiting |
@@ -190,8 +190,8 @@ npm test
 | Variable | Required | Purpose |
 |---|---|---|
 | `GROQ_API_KEY` | For AI features | Groq API key; if absent, the rules engine is used |
-| `GROQ_MODEL` | No | Primary model (default `llama-3.3-70b-versatile`) |
-| `GROQ_FALLBACK_MODEL` | No | Tried once if the primary fails (default `llama-3.1-8b-instant`) |
+| `GROQ_MODEL` | No | Primary model (default `openai/gpt-oss-120b`) |
+| `GROQ_FALLBACK_MODEL` | No | Tried once if the primary fails (default `openai/gpt-oss-20b`) |
 | `DATABASE_URL` | For persistent community | Postgres connection string (for example a free Neon database); without it the community store is in memory |
 | `SESSION_SECRET` | Recommended | Signs the anonymous member cookie; generated automatically on Render |
 | `PORT` | No | Listen port (default 3000) |
