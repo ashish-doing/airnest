@@ -54,11 +54,11 @@ Every number on screen comes from real data fetched by the server. The AI only r
 
 [![airnest Live App](https://img.shields.io/badge/%E2%96%B6%20Try%20Live%20App-Render-46E3B7?style=for-the-badge)](https://airnest-7emj.onrender.com)
 
+> **Note:** the live app runs on Render's free tier, which sleeps after a quiet spell. If it has been idle, the first request can take 30–60 seconds to wake up. This is expected, not a bug. Later requests are fast.
+
 [![airnest Demo](https://img.youtube.com/vi/M8uykZWGrr4/maxresdefault.jpg)](https://youtu.be/M8uykZWGrr4)
 
 ▶️ [Watch the demo on YouTube](https://youtu.be/M8uykZWGrr4)
-
-> **Note:** the live app runs on Render's free tier, which sleeps after a quiet spell. If it has been idle, the first request can take 30–60 seconds to wake up. This is expected, not a bug. Later requests are fast.
 
 ---
 
