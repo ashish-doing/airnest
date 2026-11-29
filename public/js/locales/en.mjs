@@ -253,4 +253,8 @@ export default {
   'search.here': 'My location',
   'community.needCity': 'Search for your city above to see and start nests near you.',
   'common.wake': 'The server may be waking up after a quiet spell. The first visit can take up to a minute.',
+
+  'chart.rhythm.title': 'A typical day of smog',
+  'chart.rhythm.sub': 'Average PM2.5 for each hour of the day over these six days. It shows when your area is usually worst and cleanest.',
+  'chart.rhythm.aria': 'Bar chart of average PM2.5 by hour of the day.',
 };

@@ -213,8 +213,8 @@ export function barChart({ width, height = 230, items, highlight, label, unit, h
   const y = (v) => m.t + ih - (v / yMax) * ih;
   const el = root(width, height, label);
 
-  for (let i = 0; i <= 3; i += 1) {
-    const v = (yMax / 3) * i;
+  for (let i = 0; i <= 4; i += 1) {
+    const v = (yMax / 4) * i;
     el.append(svg('line', { x1: m.l, x2: width - m.r, y1: y(v), y2: y(v), class: 'grid' }));
     el.append(svg('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end', class: 'ax' }, String(Math.round(v))));
   }

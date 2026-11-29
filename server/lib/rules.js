@@ -31,7 +31,10 @@ function guidanceFor(naqiBandIndex) {
   };
 }
 
-const fmtHour = (iso) => iso.slice(11, 16);
+const fmtHour = (iso) => {
+  const hour = Number(iso.slice(11, 13));
+  return `${hour % 12 || 12} ${hour < 12 ? 'am' : 'pm'}`;
+};
 
 /**
  * Pick actions for this air + profile. Returns [{ id, section, impact, params }]

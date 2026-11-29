@@ -27,6 +27,19 @@ const CITIES = [
 
 const root = $('#main');
 
+const toRad = (d) => (d * Math.PI) / 180;
+function distanceKm(a, b) {
+  const dLat = toRad(b.lat - a.lat);
+  const dLon = toRad(b.lon - a.lon);
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+}
+/** Name a GPS fix after the nearest listed city within 50 km, so nests and chat have a real place. */
+function nearestCity(point) {
+  const best = CITIES.map((c) => ({ c, d: distanceKm(point, c) })).sort((a, b) => a.d - b.d)[0];
+  return best && best.d <= 50 ? best.c : null;
+}
+
 // ---------- data shared by views ----------
 let pendingAir = null;
 async function loadAir() {
@@ -165,7 +178,9 @@ $('#locate').addEventListener('click', () => {
     (pos) => {
       button.disabled = false;
       button.removeAttribute('aria-busy');
-      setLocation({ name: t('search.here'), admin1: '', country: '', lat: Number(pos.coords.latitude.toFixed(3)), lon: Number(pos.coords.longitude.toFixed(3)), isGeo: true });
+      const point = { lat: Number(pos.coords.latitude.toFixed(3)), lon: Number(pos.coords.longitude.toFixed(3)) };
+      const city = nearestCity(point);
+      setLocation(city ? { name: city.name, admin1: city.admin1, country: city.country, ...point } : { name: t('search.here'), admin1: '', country: '', ...point, isGeo: true });
     },
     () => { button.disabled = false; button.removeAttribute('aria-busy'); toast(t('search.denied'), 'error'); },
     { timeout: 10000, maximumAge: 600000 },

@@ -19,7 +19,7 @@ export async function renderToday(root, ctx) {
     root.replaceChildren(errorCard(errorMessage(err, 'today.failed'), () => renderToday(root, ctx)));
     return;
   }
-  root.replaceChildren(hero(air), statTiles(air), guidance(air), h('div', { class: 'grid' }, trendCard(air), nextCard(air), pollutantCard(air), commuteCard()), about());
+  root.replaceChildren(hero(air), statTiles(air), guidance(air), h('div', { class: 'grid' }, trendCard(air), nextCard(air), pollutantCard(air), rhythmCard(air), commuteCard()), about());
 }
 
 // ---------- hero ----------
@@ -147,6 +147,23 @@ function pollutantCard(air) {
     })),
   }));
   return chartCard(t('chart.poll.title'), t('chart.poll.sub'), box);
+}
+
+/** Average PM2.5 for each hour of the day across the six days of data: shows the daily rhythm of smog. */
+function rhythmCard(air) {
+  const sums = Array.from({ length: 24 }, () => []);
+  air.series.time.forEach((iso, i) => {
+    const v = air.series.pm25[i];
+    if (Number.isFinite(v)) sums[Number(iso.slice(11, 13))].push(v);
+  });
+  const items = sums.map((vals, hour) => {
+    const avg = vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10 : 0;
+    const iso = `2026-01-01T${String(hour).padStart(2, '0')}:00`;
+    return { value: avg, color: colorForPm25(avg), tip: `${formatTime(iso)}: ${avg} ${t('unit.ugm3')}`, tick: hour % 3 === 0 ? formatHour(iso) : '' };
+  });
+  const box = h('div', { class: 'chart-box' });
+  responsive(box, (width) => barChart({ width, items, unit: t('unit.ugm3'), label: t('chart.rhythm.aria'), highlightLabel: '', highlight: null }));
+  return chartCard(t('chart.rhythm.title'), t('chart.rhythm.sub'), box);
 }
 
 function commuteChart(width, data) {
