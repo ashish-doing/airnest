@@ -143,9 +143,11 @@ main { padding: 12px 0 64px; }
 .guide-tile.warn .dot { background: var(--yellow); } .guide-tile.bad .dot { background: var(--red); }
 .guide-label { color: var(--ink-2); font-size: .85rem; }
 .guide-text { font-weight: 600; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .span-2 { grid-column: 1 / -1; }
+.chart-card { display: flex; flex-direction: column; }
 .chart-card h2 { margin-bottom: 0; }
+.chart-card .chips { margin-top: auto; padding-top: 12px; }
 .chart-box { width: 100%; min-height: 120px; }
 .chart { display: block; max-width: 100%; overflow: visible; }
 .slider-row { display: grid; gap: 4px; margin-bottom: 8px; }
@@ -256,6 +258,12 @@ main { padding: 12px 0 64px; }
 .toast.error { background: var(--red-ink); color: #fff; }
 
 /* ---------- responsive ---------- */
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .span-md { grid-column: 1 / -1; }
+}
+
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; gap: 12px; }
   .tiles { grid-template-columns: repeat(2, 1fr); }

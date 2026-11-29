@@ -19,7 +19,7 @@ export async function renderToday(root, ctx) {
     root.replaceChildren(errorCard(errorMessage(err, 'today.failed'), () => renderToday(root, ctx)));
     return;
   }
-  root.replaceChildren(hero(air), statTiles(air), guidance(air), h('div', { class: 'grid' }, trendCard(air), nextCard(air), pollutantCard(air), rhythmCard(air), commuteCard()), about());
+  root.replaceChildren(hero(air), statTiles(air), guidance(air), h('div', { class: 'grid' }, trendCard(air), nextCard(air), pollutantCard(air), commuteCard(), rhythmCard(air)), about());
 }
 
 // ---------- hero ----------
@@ -163,7 +163,9 @@ function rhythmCard(air) {
   });
   const box = h('div', { class: 'chart-box' });
   responsive(box, (width) => barChart({ width, items, unit: t('unit.ugm3'), label: t('chart.rhythm.aria'), highlightLabel: '', highlight: null }));
-  return chartCard(t('chart.rhythm.title'), t('chart.rhythm.sub'), box);
+  const el = chartCard(t('chart.rhythm.title'), t('chart.rhythm.sub'), box);
+  el.classList.add('span-2');
+  return el;
 }
 
 function commuteChart(width, data) {
@@ -208,7 +210,9 @@ function commuteCard() {
     },
   });
   load();
-  return chartCard(t('chart.commute.title'), t('chart.commute.sub'), h('div', { class: 'slider-row' }, kmLabel, slider), box, note);
+  const el = chartCard(t('chart.commute.title'), t('chart.commute.sub'), h('div', { class: 'slider-row' }, kmLabel, slider), box, note);
+  el.classList.add('span-md');
+  return el;
 }
 
 function about() {
